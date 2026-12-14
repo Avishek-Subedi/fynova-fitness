@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fynova Fitness | Six Focused Apps for Strength, Core, and Nutrition</title>
+    <meta
+      name="description"
+      content="Explore Fynova Fitness: FoodLens AI, Workout at Home, 6 Pack Abs, Workout for Men, Workout for Women, and upcoming FormForge. Direct links to the App Store and Google Play."
+    />
+    <meta property="og:title" content="Fynova Fitness | Six Focused Apps. One Unstoppable Body." />
+    <meta
+      property="og:description"
+      content="Scan meals in one photo, train anywhere without gear, and build strength on your exact schedule across iOS and Android."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preload" href="/fonts/fonts.css" as="style" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="icon" type="image/jpeg" href="/assets/icons/foodlens.jpg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('fynova-theme');
+          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = saved || (prefersLight ? 'light' : 'dark');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

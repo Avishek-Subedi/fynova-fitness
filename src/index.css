@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic design tokens - Cold Titanium Light & Carbon Obsidian Dark + Locked Signal Ember Accent */
+:root {
+  --surface-page: #f2f4f7;
+  --surface-elevated: #fafbfc;
+  --surface-recessed: #e6e9ef;
+  --surface-shell: rgba(15, 17, 21, 0.045);
+  --surface-glass: rgba(242, 244, 247, 0.82);
+
+  --ink-primary: #0f1115;
+  --ink-secondary: #4a5160;
+  --ink-muted: #646c7d;
+
+  --line-subtle: rgba(15, 17, 21, 0.09);
+  --line-strong: rgba(15, 17, 21, 0.18);
+
+  --accent: #d94116;
+  --accent-hover: #be3610;
+  --accent-soft: rgba(217, 65, 22, 0.11);
+  --accent-ink: #fafbfc;
+
+  --shadow-ambient: 0 20px 50px -20px rgba(15, 17, 21, 0.16);
+  --shadow-elevated: 0 28px 70px -24px rgba(15, 17, 21, 0.22);
+}
+
+.dark {
+  --surface-page: #0b0c0f;
+  --surface-elevated: #13151b;
+  --surface-recessed: #191c24;
+  --surface-shell: rgba(244, 245, 247, 0.045);
+  --surface-glass: rgba(11, 12, 15, 0.78);
+
+  --ink-primary: #f4f5f7;
+  --ink-secondary: #a2a8b6;
+  --ink-muted: #7f8696;
+
+  --line-subtle: rgba(244, 245, 247, 0.09);
+  --line-strong: rgba(244, 245, 247, 0.18);
+
+  --accent: #ea5024;
+  --accent-hover: #ff6236;
+  --accent-soft: rgba(234, 80, 36, 0.15);
+  --accent-ink: #fafbfc;
+
+  --shadow-ambient: 0 24px 60px -22px rgba(4, 5, 8, 0.65);
+  --shadow-elevated: 0 36px 90px -24px rgba(4, 5, 8, 0.82);
+}
+
+@theme {
+  --font-display: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-sans: "General Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Fixed subtle film grain overlay - GPU-safe fixed pseudo-element only */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Web frosted-glass approximation for fixed island nav & overlays (not official Apple Liquid Glass) */
+.island-glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--line-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    var(--shadow-ambient);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .island-glass {
+    background: var(--surface-elevated);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Double-Bezel machined container pattern */
+.bezel-outer {
+  background: var(--surface-shell);
+  border: 1px solid var(--line-subtle);
+  border-radius: 2rem;
+  padding: 6px;
+}
+
+.bezel-inner {
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-subtle);
+  border-radius: calc(2rem - 6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Kinetic marquee (single instance on page) */
+@keyframes fynova-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fynova-marquee 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
